@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Mis XV Años - Ángela Guadalupe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Pinyon+Script&amp;family=Montserrat:wght@400;500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:#5a0b19 radial-gradient(rgba(255,249,242,.06) 1px,transparent 1.5px) 0 0/16px 16px;}
+*{box-sizing:border-box}
+a{color:#800D22;text-decoration:none}a:hover{color:#650D1D}
+input::placeholder,textarea::placeholder{color:rgba(101,13,29,.45);font-style:italic}
+@keyframes pulseSoft{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(0,0) rotate(45deg) scale(.5)}12%{opacity:.8}50%{transform:translate(18px,-50vh) rotate(225deg) scale(1)}88%{opacity:.5}100%{opacity:0;transform:translate(-12px,-105vh) rotate(405deg) scale(.6)}}
+</style>
+</helmet>
+
+<audio ref="{{ audioRef }}" src="assets/song.mp3" loop preload="auto"></audio>
+{{ sparkles }}
+
+<sc-if value="{{ showEnv }}" hint-placeholder-val="{{ true }}">
+<div style="position:fixed;inset:0;z-index:3000;background:radial-gradient(ellipse at 50% 35%,#FFF9F2 0%,#F7ECE6 60%,#EBD9D6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden;transition:opacity 1.2s ease,visibility 1.2s;opacity:{{ screenOp }};">
+  <img src="assets/flores1.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:-20px;left:-30px;width:190px;transform:rotate(8deg);pointer-events:none">
+  <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;bottom:-20px;right:-30px;width:200px;transform:rotate(-10deg);pointer-events:none">
+  <div style="position:absolute;inset:14px;border:1px solid rgba(185,154,104,.6);pointer-events:none"></div>
+  <div style="position:absolute;inset:20px;border:1px solid rgba(128,13,34,.18);pointer-events:none"></div>
+
+  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;animation:floatY 5s ease-in-out infinite;position:relative;z-index:2">
+    <div style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:7px;color:#800D22;font-weight:500">MIS XV AÑOS</div>
+    <div style="font-family:'Pinyon Script',cursive;font-size:120px;line-height:1;color:#800D22;text-shadow:3px 3px 0 rgba(185,154,104,.45);margin-top:10px">15</div>
+    <div style="display:flex;align-items:center;gap:10px;margin:2px 0 6px"><span style="width:40px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:40px;height:1px;background:#B99A68"></span></div>
+    <div style="font-family:'Pinyon Script',cursive;font-size:52px;line-height:1.15;color:#650D1D">Ángela Guadalupe</div>
+  </div>
+
+  <div onClick="{{ openEnvelope }}" style="position:relative;width:300px;height:196px;margin-top:44px;cursor:pointer;perspective:900px;z-index:2;-webkit-tap-highlight-color:transparent">
+    <div style="position:absolute;inset:0;background:#6f0f20;border-radius:4px;box-shadow:0 22px 40px rgba(101,13,29,.35)"></div>
+    <div style="position:absolute;left:14px;right:14px;top:10px;height:172px;background:#FFF9F2;border-radius:2px;display:flex;flex-direction:column;align-items:center;padding-top:18px;z-index:2;transition:transform 1s cubic-bezier(.25,1,.5,1);transform:translateY({{ letterY }});">
+      <div style="font-family:'Cinzel',serif;font-size:9px;letter-spacing:4px;color:#B99A68">INVITACIÓN</div>
+      <div style="font-family:'Pinyon Script',cursive;font-size:30px;color:#800D22;line-height:1.2">Ángela</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:13px;color:#650D1D;letter-spacing:2px">30 · 12 · 2026</div>
+    </div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,#8a1226,#800D22);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:4px;z-index:3"></div>
+    <div style="position:absolute;inset:0;clip-path:polygon(0 100%,50% 52%,100% 100%);background:#760e21;z-index:3;border-radius:4px"></div>
+    <div style="position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,#931529,#7a0f22);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top center;transition:transform .9s cubic-bezier(.25,1,.5,1);transform:{{ flapTf }};z-index:{{ flapZ }};"></div>
+    <div style="position:absolute;left:50%;top:96px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e3cc9f,#B99A68 55%,#8f7447);box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 0 0 4px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;z-index:5;transition:opacity .5s ease,transform .5s ease;opacity:{{ sealOp }};transform:scale({{ sealScale }});">
+      <div style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(101,13,29,.4);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:#650D1D;letter-spacing:1px">ÁG</div>
+    </div>
+  </div>
+
+  <div style="margin-top:34px;font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:4px;color:#800D22;font-weight:500;animation:pulseSoft 2.4s infinite;position:relative;z-index:2">TOCA PARA ABRIR</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showMusic }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ toggleMusic }}" aria-label="Controlar música" style="position:fixed;right:20px;bottom:22px;width:52px;height:52px;border-radius:50%;background:#800D22;border:2px solid #B99A68;box-shadow:0 10px 24px rgba(101,13,29,.4);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2000;padding:0" style-hover="background:#650D1D">
+  <sc-if value="{{ playing }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFF9F2"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path></svg></sc-if>
+  <sc-if value="{{ paused }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="#FFF9F2"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+</button>
+</sc-if>
+
+<main style="max-width:520px;margin:0 auto;background:#FFF9F2;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.35)">
+
+  <!-- 2 PRESENTACIÓN -->
+  <section data-screen-label="Presentación" style="position:relative;overflow:hidden;padding:72px 24px 80px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 20%,#FFF9F2,#F8EEE8)">
+    <img src="assets/flores1.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:-16px;left:-28px;width:160px;transform:rotate(10deg);pointer-events:none">
+    <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:300px;right:-34px;width:150px;transform:rotate(-14deg);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:7px;color:#800D22;font-weight:600">MIS XV AÑOS</div>
+      <div style="font-family:'Pinyon Script',cursive;font-size:58px;line-height:1.15;color:#800D22;margin-top:14px">Ángela Guadalupe</div>
+    </div>
+    <div data-reveal style="position:relative;width:100%;max-width:330px;margin-top:30px;z-index:2">
+      <div style="position:absolute;left:-14px;top:18px;font-family:'Pinyon Script',cursive;font-size:96px;line-height:1;color:#800D22;z-index:3;text-shadow:2px 2px 0 #FFF9F2,4px 4px 0 rgba(185,154,104,.5)">15</div>
+      <div style="padding:7px;border:1px solid #B99A68;border-radius:999px 999px 6px 6px">
+        <div style="padding:4px;background:#800D22;border-radius:999px 999px 4px 4px">
+          <div style="position:relative;width:100%;aspect-ratio:3/4.2;border-radius:999px 999px 2px 2px;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/1.jpg</span>
+            <img src="assets/1.jpg" alt="Ángela Guadalupe" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:30px;position:relative;z-index:2">
+      <div style="display:flex;align-items:center;gap:14px;font-family:'Cinzel',serif;color:#650D1D">
+        <span style="font-size:13px;letter-spacing:4px">MIÉRCOLES</span><span style="width:1px;height:36px;background:#B99A68"></span>
+        <span style="font-family:'Cormorant Garamond',serif;font-size:44px;color:#800D22;font-weight:500;line-height:1">30</span><span style="width:1px;height:36px;background:#B99A68"></span>
+        <span style="font-size:13px;letter-spacing:4px">DIC 2026</span>
+      </div>
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:#650D1D">30 de diciembre de 2026</div>
+    </div>
+    <div data-reveal style="position:relative;width:100%;max-width:360px;margin-top:44px;z-index:2">
+      <div style="padding:3px;background:radial-gradient(circle at 0 0,transparent 24px,#800D22 25px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 24px,#800D22 25px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 24px,#800D22 25px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 24px,#800D22 25px) bottom right/51% 51% no-repeat">
+        <div style="padding:44px 30px 40px;background:radial-gradient(circle at 0 0,transparent 22px,#FFF9F2 23px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 22px,#FFF9F2 23px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 22px,#FFF9F2 23px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 22px,#FFF9F2 23px) bottom right/51% 51% no-repeat;display:flex;flex-direction:column;align-items:center;gap:18px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#800D22;transform:rotate(45deg)"></span><span style="width:36px;height:1px;background:#B99A68"></span></div>
+          <p style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.55;color:#650D1D;text-wrap:pretty">"Con la bendición de Dios y el amor de mi familia, celebro la alegría de cumplir quince años. ¡Tu presencia hará este día aún más especial!"</p>
+          <div style="font-family:'Pinyon Script',cursive;font-size:30px;color:#800D22">Ángela</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#F8EEE8 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#800D22"></div>
+
+  <!-- 3 FECHA -->
+  <section data-screen-label="Reserva la fecha" style="position:relative;overflow:hidden;padding:76px 24px 84px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(rgba(255,249,242,.05) 1px,transparent 1.5px) 0 0/14px 14px,#800D22">
+    <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:30px;right:-30px;width:140px;transform:rotate(-30deg);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:6px;color:#FFF9F2;font-weight:600">RESERVA LA FECHA</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+      <p style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#EBD9D6">Será un honor contar con tu presencia.</p>
+    </div>
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;margin-top:26px;position:relative;z-index:2">
+      <div style="font-family:'Pinyon Script',cursive;font-size:44px;color:#FFF9F2;line-height:1.1">30 de diciembre</div>
+      <div style="font-family:'Cinzel',serif;font-size:20px;letter-spacing:8px;color:#D9C29A;margin-top:4px">2026</div>
+    </div>
+    <div data-reveal style="width:100%;max-width:340px;margin-top:34px;position:relative;z-index:2">
+      <div style="background:#FFF9F2;border-radius:4px;padding:10px;box-shadow:0 20px 44px rgba(0,0,0,.28)">
+        <div style="border:1px solid #B99A68;border-radius:2px;padding:26px 16px 22px">
+          <div style="font-family:'Cinzel',serif;font-size:18px;letter-spacing:5px;color:#800D22;font-weight:600">DICIEMBRE 2026</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 18px"><span style="width:30px;height:1px;background:#B99A68"></span><span style="width:5px;height:5px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:30px;height:1px;background:#B99A68"></span></div>
+          <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+            <sc-for list="{{ weekdays }}" as="w" hint-placeholder-count="7">
+              <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;color:#B99A68;padding-bottom:8px">{{ w }}</div>
+            </sc-for>
+            <sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35">
+              <div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center">
+                <sc-if value="{{ c.plain }}"><span style="font-family:'Cormorant Garamond',serif;font-size:19px;color:#650D1D">{{ c.label }}</span></sc-if>
+                <sc-if value="{{ c.ev }}"><span style="width:100%;height:100%;max-width:40px;max-height:40px;border-radius:50%;background:#800D22;box-shadow:0 0 0 2px #FFF9F2,0 0 0 3px #B99A68;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:#FFF9F2">{{ c.label }}</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    <a data-reveal href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=XV+A%C3%B1os+de+%C3%81ngela+Guadalupe+Flores+Quintana&amp;dates=20261230T190000/20261231T030000&amp;ctz=America/Mazatlan&amp;details=Celebraci%C3%B3n+de+los+XV+a%C3%B1os+de+%C3%81ngela+Guadalupe+Flores+Quintana" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 32px;margin-top:34px;background:#FFF9F2;color:#800D22;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;border-radius:999px;border:1px solid #B99A68;position:relative;z-index:2" style-hover="background:#EBD9D6">AGENDAR EVENTO</a>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#800D22 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#FFF9F2"></div>
+
+  <!-- 4 CUENTA REGRESIVA -->
+  <section data-screen-label="Cuenta regresiva" style="position:relative;overflow:hidden;padding:72px 24px 84px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <img src="assets/flores1.png" alt="" onError="{{ hideImg }}" style="position:absolute;bottom:40px;left:-34px;width:150px;transform:rotate(18deg);pointer-events:none">
+    <div data-reveal style="position:relative;z-index:2">
+      <div style="padding:12px;border-radius:50%;background:radial-gradient(circle,#FFF9F2 1.6px,transparent 2.1px) 0 0/8px 8px,#EBD9D6;box-shadow:0 0 0 1px #B99A68">
+        <div style="padding:3px;border-radius:50%;background:#800D22">
+          <div style="position:relative;width:210px;height:270px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/2.jpg</span>
+            <img src="assets/2.jpg" alt="Ángela" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:38px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:4px;line-height:1.7;color:#800D22;font-weight:600;max-width:300px">LA CUENTA REGRESIVA HA COMENZADO</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <sc-if value="{{ counting }}" hint-placeholder-val="{{ true }}">
+      <div data-reveal style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:360px;margin-top:28px;position:relative;z-index:2">
+        <sc-for list="{{ cdItems }}" as="u" hint-placeholder-count="4">
+          <div style="display:flex;flex-direction:column;align-items:center;padding:16px 4px 14px;background:#800D22;border-radius:40px 40px 6px 6px;box-shadow:inset 0 0 0 1px rgba(185,154,104,.7),inset 0 0 0 4px #800D22,inset 0 0 0 5px rgba(255,249,242,.25)">
+            <span style="font-family:'Cinzel',serif;font-size:28px;font-weight:500;color:#FFF9F2;line-height:1;font-variant-numeric:tabular-nums">{{ u.v }}</span>
+            <span style="font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:1.5px;color:#EBD9D6;margin-top:8px">{{ u.l }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+    <sc-if value="{{ celebrating }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:28px;font-family:'Pinyon Script',cursive;font-size:42px;color:#800D22;line-height:1.2">¡Hoy es el gran día!</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#650D1D;margin-top:6px">Gracias por celebrar conmigo.</div>
+    </sc-if>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#FFF9F2 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#800D22"></div>
+
+  <!-- 5 FAMILIA -->
+  <section data-screen-label="Familia" style="position:relative;overflow:hidden;padding:76px 22px 84px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(rgba(255,249,242,.05) 1px,transparent 1.5px) 0 0/14px 14px,#800D22">
+    <img src="assets/flores1.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:-10px;left:-30px;width:150px;transform:rotate(12deg);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:4px;line-height:1.7;color:#FFF9F2;font-weight:600">CON EL AMOR DE MI FAMILIA</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <div data-reveal style="width:100%;max-width:360px;margin-top:30px;position:relative;z-index:2">
+      <div style="padding:3px;background:radial-gradient(circle at 0 0,transparent 24px,#B99A68 25px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 24px,#B99A68 25px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 24px,#B99A68 25px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 24px,#B99A68 25px) bottom right/51% 51% no-repeat">
+        <div style="padding:40px 24px 36px;background:radial-gradient(circle at 0 0,transparent 22px,#FFF9F2 23px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 22px,#FFF9F2 23px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 22px,#FFF9F2 23px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 22px,#FFF9F2 23px) bottom right/51% 51% no-repeat;display:flex;flex-direction:column;align-items:center">
+          <div style="font-family:'Pinyon Script',cursive;font-size:44px;color:#800D22;line-height:1">Mi mamá</div>
+          <div style="display:flex;align-items:center;gap:8px;margin:14px 0 16px"><span style="width:28px;height:1px;background:#B99A68"></span><span style="width:5px;height:5px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:28px;height:1px;background:#B99A68"></span></div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:500;letter-spacing:1.5px;color:#650D1D;line-height:1.35">MIRIAM LIZBETH<br>QUINTANA ARMENTA</div>
+        </div>
+      </div>
+    </div>
+    <div data-reveal style="margin-top:36px;position:relative;z-index:2">
+      <div style="padding:12px;border-radius:50%;background:radial-gradient(circle,#800D22 1.6px,transparent 2.1px) 0 0/8px 8px,#FFF9F2;box-shadow:0 0 0 1px #B99A68,0 18px 40px rgba(0,0,0,.3)">
+        <div style="padding:3px;border-radius:50%;background:#B99A68">
+          <div style="position:relative;width:220px;height:286px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/3.jpg</span>
+            <img src="assets/3.jpg" alt="Ángela y su mamá" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:60px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:5px;color:#FFF9F2;font-weight:600">Y MIS PADRINOS</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <div data-reveal style="width:100%;max-width:360px;margin-top:26px;position:relative;z-index:2">
+      <div style="background:#FFF9F2;border-radius:200px 200px 8px 8px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.25)">
+        <div style="border:1px solid #B99A68;border-radius:194px 194px 4px 4px;padding:56px 20px 34px;display:flex;flex-direction:column;align-items:center;gap:18px">
+          <div style="width:8px;height:8px;background:#800D22;transform:rotate(45deg)"></div>
+          <sc-for list="{{ padrinos }}" as="n" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:18px">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:500;letter-spacing:1.5px;color:#650D1D;line-height:1.3">{{ n.name }}</div>
+              <sc-if value="{{ n.sep }}"><div style="display:flex;align-items:center;gap:6px"><span style="width:3px;height:3px;border-radius:50%;background:#B99A68"></span><span style="width:3px;height:3px;border-radius:50%;background:#B99A68"></span><span style="width:3px;height:3px;border-radius:50%;background:#B99A68"></span></div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div data-reveal style="width:100%;max-width:320px;margin-top:40px;position:relative;z-index:2">
+      <div style="padding:6px;border:1px solid #B99A68;border-radius:999px 999px 6px 6px">
+        <div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 3px 3px;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.3)">
+          <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/4.jpg</span>
+          <img src="assets/4.jpg" alt="Ángela con sus padrinos" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#800D22 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#FFF9F2"></div>
+
+  <!-- 6 ITINERARIO -->
+  <section data-screen-label="Itinerario" style="position:relative;overflow:hidden;padding:72px 20px 84px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:10px;right:-30px;width:140px;transform:rotate(-20deg);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:6px;color:#800D22;font-weight:600">ITINERARIO</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <div style="position:relative;width:100%;max-width:380px;margin-top:36px;z-index:2">
+      <div style="position:absolute;left:50%;top:22px;bottom:22px;width:1px;margin-left:-.5px;background:linear-gradient(#B99A68,#800D22,#B99A68)"></div>
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <sc-for list="{{ itinerary }}" as="it" hint-placeholder-count="7">
+          <div data-reveal style="display:grid;grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr);align-items:center;gap:12px">
+            <div style="text-align:right;font-family:'Cinzel',serif;font-size:17px;font-weight:500;color:#800D22;letter-spacing:1px">{{ it.time }}</div>
+            <div style="width:50px;height:50px;border-radius:50%;background:#FFF9F2;border:1px solid #B99A68;box-shadow:0 0 0 4px #FFF9F2,0 0 0 5px rgba(128,13,34,.25);display:flex;align-items:center;justify-content:center;position:relative">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#800D22" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="{{ it.d }}"></path></svg>
+            </div>
+            <div style="text-align:left;font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;letter-spacing:1.5px;color:#650D1D;line-height:1.25">{{ it.name }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div data-reveal style="width:100%;max-width:330px;margin-top:48px;position:relative;z-index:2">
+      <div style="background:#fff;padding:10px 10px 40px;box-shadow:0 16px 34px rgba(101,13,29,.18);transform:rotate(-2deg)">
+        <div style="position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+          <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/5.jpg</span>
+          <img src="assets/5.jpg" alt="Celebración" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:8px;font-family:'Pinyon Script',cursive;font-size:24px;color:#800D22">Una noche para recordar</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#FFF9F2 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#800D22"></div>
+
+  <!-- 7 UBICACIONES -->
+  <section data-screen-label="Ubicaciones" style="position:relative;overflow:hidden;padding:76px 20px 84px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(rgba(255,249,242,.05) 1px,transparent 1.5px) 0 0/14px 14px,#800D22">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:5px;color:#FFF9F2;font-weight:600">¿DÓNDE NOS VEMOS?</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:30px;width:100%;max-width:380px;margin-top:32px;position:relative;z-index:2">
+      <div data-reveal style="padding:3px;background:radial-gradient(circle at 0 0,transparent 24px,#B99A68 25px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 24px,#B99A68 25px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 24px,#B99A68 25px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 24px,#B99A68 25px) bottom right/51% 51% no-repeat">
+        <div style="padding:36px 22px 30px;background:radial-gradient(circle at 0 0,transparent 22px,#FFF9F2 23px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 22px,#FFF9F2 23px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 22px,#FFF9F2 23px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 22px,#FFF9F2 23px) bottom right/51% 51% no-repeat;display:flex;flex-direction:column;align-items:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#800D22" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.5v4M10.3 3.2h3.4M8 22V9.5l4-3.5 4 3.5V22M3.5 22v-8l4.5-3M20.5 22v-8L16 11M2 22h20M10.5 22v-3.5a1.5 1.5 0 013 0V22M12 11.5v2"></path></svg>
+          <div style="font-family:'Cinzel',serif;font-size:13px;letter-spacing:4px;color:#B99A68;margin-top:14px;font-weight:600">CEREMONIA RELIGIOSA</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:#800D22;line-height:1.25;margin-top:10px;letter-spacing:.5px">PARROQUIA SAGRADO<br>CORAZÓN DE JESÚS</div>
+          <div style="font-family:'Cinzel',serif;font-size:18px;color:#650D1D;margin-top:12px;letter-spacing:2px">7:00 P.M.</div>
+          <sc-if value="{{ map1 }}" hint-placeholder-val="{{ false }}">
+            <div style="width:100%;height:230px;margin-top:20px;border-radius:4px;overflow:hidden;border:1px solid #B99A68">
+              <iframe src="https://maps.google.com/maps?q=Parroquia%20Sagrado%20Coraz%C3%B3n%20de%20Jes%C3%BAs%2C%20El%20Fuerte&amp;output=embed" title="Mapa ceremonia" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:100%;border:0;display:block"></iframe>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:260px;margin-top:22px">
+            <button onClick="{{ toggleMap1 }}" style="min-height:48px;background:transparent;color:#800D22;border:1px solid #800D22;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;cursor:pointer" style-hover="background:#EBD9D6">{{ map1Label }}</button>
+            <a href="https://maps.app.goo.gl/qbbR18aDJLtx1haR8?g_st=aw" target="_blank" rel="noopener" style="min-height:48px;display:flex;align-items:center;justify-content:center;background:#800D22;color:#FFF9F2;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:2.5px" style-hover="background:#650D1D;color:#FFF9F2">ABRIR EN GOOGLE MAPS</a>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal style="padding:3px;background:radial-gradient(circle at 0 0,transparent 24px,#B99A68 25px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 24px,#B99A68 25px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 24px,#B99A68 25px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 24px,#B99A68 25px) bottom right/51% 51% no-repeat">
+        <div style="padding:36px 22px 30px;background:radial-gradient(circle at 0 0,transparent 22px,#FFF9F2 23px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 22px,#FFF9F2 23px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 22px,#FFF9F2 23px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 22px,#FFF9F2 23px) bottom right/51% 51% no-repeat;display:flex;flex-direction:column;align-items:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#800D22" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V11a8 8 0 0116 0v11M7 22V11.5a5 5 0 0110 0V22M2 22h20M12 3V1.5"></path></svg>
+          <div style="font-family:'Cinzel',serif;font-size:13px;letter-spacing:4px;color:#B99A68;margin-top:14px;font-weight:600">RECEPCIÓN</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:#800D22;line-height:1.25;margin-top:10px;letter-spacing:.5px">SALÓN MODELO</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#650D1D;margin-top:6px;line-height:1.4">Bulevar Lázaro Cárdenas s/n<br>El Fuerte</div>
+          <div style="font-family:'Cinzel',serif;font-size:18px;color:#650D1D;margin-top:12px;letter-spacing:2px">9:00 P.M.</div>
+          <sc-if value="{{ map2 }}" hint-placeholder-val="{{ false }}">
+            <div style="width:100%;height:230px;margin-top:20px;border-radius:4px;overflow:hidden;border:1px solid #B99A68">
+              <iframe src="https://maps.google.com/maps?q=Sal%C3%B3n%20Modelo%2C%20Bulevar%20L%C3%A1zaro%20C%C3%A1rdenas%2C%20El%20Fuerte&amp;output=embed" title="Mapa recepción" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:100%;border:0;display:block"></iframe>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:260px;margin-top:22px">
+            <button onClick="{{ toggleMap2 }}" style="min-height:48px;background:transparent;color:#800D22;border:1px solid #800D22;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;cursor:pointer" style-hover="background:#EBD9D6">{{ map2Label }}</button>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%B3n+Modelo+Bulevar+L%C3%A1zaro+C%C3%A1rdenas+El+Fuerte" target="_blank" rel="noopener" style="min-height:48px;display:flex;align-items:center;justify-content:center;background:#800D22;color:#FFF9F2;border-radius:999px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:2.5px" style-hover="background:#650D1D;color:#FFF9F2">ABRIR EN GOOGLE MAPS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#800D22 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#FFF9F2"></div>
+
+  <!-- 8 DRESS CODE -->
+  <section data-screen-label="Dress code" style="position:relative;overflow:hidden;padding:72px 22px 84px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <img src="assets/flores1.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:120px;left:-36px;width:140px;transform:rotate(20deg);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#800D22" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a1.8 1.8 0 011.8 1.8c0 1-1.8 1.5-1.8 2.7M12 7l9 6.5c.6.5.3 1.5-.5 1.5h-17c-.8 0-1.1-1-.5-1.5z"></path></svg>
+      <div style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:6px;color:#800D22;font-weight:600">DRESS CODE</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <div data-reveal style="font-family:'Cinzel',serif;font-size:36px;letter-spacing:6px;color:#650D1D;margin-top:26px;font-weight:500;position:relative;z-index:2">SEMIFORMAL</div>
+    <p data-reveal style="margin:14px 0 0;max-width:320px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.5;color:#650D1D;position:relative;z-index:2">Acompáñame con tu mejor estilo y disfruta de esta noche tan especial.</p>
+    <div data-reveal style="width:100%;max-width:340px;margin-top:30px;position:relative;z-index:2">
+      <div style="background:#800D22;border-radius:6px;padding:6px;box-shadow:0 16px 34px rgba(101,13,29,.25)">
+        <div style="border:1px solid rgba(185,154,104,.8);border-radius:3px;padding:24px 20px;display:flex;align-items:center;gap:18px;text-align:left">
+          <div style="flex:none;position:relative;width:46px;height:46px;border-radius:50%;background:#C8102E;box-shadow:0 0 0 2px #FFF9F2,0 0 0 3px #B99A68;overflow:hidden">
+            <div style="position:absolute;left:-6px;right:-6px;top:50%;height:3px;margin-top:-1.5px;background:#FFF9F2;transform:rotate(-45deg)"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font-family:'Cinzel',serif;font-size:14px;letter-spacing:2px;line-height:1.45;color:#FFF9F2;font-weight:600">FAVOR DE OMITIR EL COLOR ROJO</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#EBD9D6;line-height:1.35">El rojo está reservado para la quinceañera.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-reveal style="margin-top:40px;position:relative;z-index:2">
+      <div style="padding:12px;border-radius:50%;background:radial-gradient(circle,#FFF9F2 1.6px,transparent 2.1px) 0 0/8px 8px,#EBD9D6;box-shadow:0 0 0 1px #B99A68">
+        <div style="padding:3px;border-radius:50%;background:#800D22">
+          <div style="position:relative;width:220px;height:290px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/6.jpg</span>
+            <img src="assets/6.jpg" alt="Vestido de Ángela" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#FFF9F2 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#800D22"></div>
+
+  <!-- 9 MESA DE REGALOS -->
+  <section data-screen-label="Mesa de regalos" style="position:relative;overflow:hidden;padding:76px 24px 84px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(rgba(255,249,242,.05) 1px,transparent 1.5px) 0 0/14px 14px,#800D22">
+    <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;bottom:20px;right:-30px;width:140px;transform:rotate(-18deg);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:6px;color:#FFF9F2;font-weight:600">MESA DE REGALOS</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <div data-reveal style="position:relative;width:150px;height:100px;margin-top:34px;z-index:2">
+      <div style="position:absolute;inset:0;background:#FFF9F2;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.3)"></div>
+      <div style="position:absolute;inset:0;background:#EBD9D6;clip-path:polygon(0 100%,50% 48%,100% 100%);border-radius:3px"></div>
+      <div style="position:absolute;left:0;right:0;top:0;height:62%;background:#F3E7E2;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid #B99A68"></div>
+      <div style="position:absolute;left:50%;top:44px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a51a33,#800D22 60%,#650D1D);box-shadow:0 2px 6px rgba(0,0,0,.3)"></div>
+    </div>
+    <div data-reveal style="font-family:'Pinyon Script',cursive;font-size:46px;color:#FFF9F2;margin-top:26px;line-height:1.1;position:relative;z-index:2">Lluvia de sobres</div>
+    <p data-reveal style="margin:14px 0 0;max-width:320px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.55;color:#EBD9D6;position:relative;z-index:2">Tu presencia es mi mejor regalo. Si deseas tener un detalle conmigo, agradeceré mucho tu aportación en lluvia de sobres.</p>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#800D22 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#FFF9F2"></div>
+
+  <!-- 10 MÚSICA -->
+  <section data-screen-label="Música" style="position:relative;overflow:hidden;padding:72px 20px 84px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <img src="assets/flores1.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:-10px;right:-30px;width:140px;transform:rotate(-12deg) scaleX(-1);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#800D22" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:4px;line-height:1.7;color:#800D22;font-weight:600">LA MÚSICA DE ESTA NOCHE</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <p data-reveal style="margin:18px 0 0;max-width:330px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.5;color:#650D1D;position:relative;z-index:2">¡Ayúdame a crear el ambiente perfecto! Escucha nuestra playlist y agrega tus canciones favoritas para celebrar juntos.</p>
+    <div data-reveal style="width:100%;max-width:420px;margin-top:30px;padding:8px;background:#800D22;border-radius:18px;box-shadow:0 16px 34px rgba(101,13,29,.22);position:relative;z-index:2">
+      <iframe data-testid="embed-iframe" src="https://open.spotify.com/embed/playlist/1rXe1YoZaRESCCcnuN3fJv?utm_source=generator&amp;si=c1122627c80b4639" title="Playlist de Spotify" width="100%" height="352" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" style="display:block;width:100%;height:352px;border:0;border-radius:12px"></iframe>
+    </div>
+    <a data-reveal href="https://open.spotify.com/playlist/1rXe1YoZaRESCCcnuN3fJv?si=b4ef13afd96b43c3&amp;pt=4783b3c0b2ba86ac76ff44b6ca5abfc0" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 32px;margin-top:30px;background:#800D22;color:#FFF9F2;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;border-radius:999px;position:relative;z-index:2" style-hover="background:#650D1D;color:#FFF9F2">AGREGAR CANCIONES</a>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#FFF9F2 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#800D22"></div>
+
+  <!-- 11 GALERÍA -->
+  <section data-screen-label="Galería" style="position:relative;overflow:hidden;padding:76px 24px 84px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(rgba(255,249,242,.05) 1px,transparent 1.5px) 0 0/14px 14px,#800D22">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:4px;line-height:1.7;color:#FFF9F2;font-weight:600">MIS MOMENTOS FAVORITOS</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+      <div style="font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:3px;color:#EBD9D6;animation:pulseSoft 2.5s infinite">TOCA LA FOTO PARA VER LA SIGUIENTE</div>
+    </div>
+    <div onClick="{{ nextCard }}" style="position:relative;width:100%;max-width:300px;aspect-ratio:3/4.3;margin-top:30px;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:2">
+      <sc-for list="{{ cards }}" as="c" hint-placeholder-count="8">
+        <div style="position:absolute;inset:0;background:#FFF9F2;padding:9px 9px 9px;border-radius:4px;box-shadow:0 16px 34px rgba(0,0,0,.35);transform-origin:center bottom;transform:{{ c.tf }};z-index:{{ c.z }};opacity:{{ c.op }};transition:{{ c.tr }};">
+          <div style="position:relative;width:100%;height:100%;border:1px solid #B99A68;padding:5px">
+            <div style="position:relative;width:100%;height:100%;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+              <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">{{ c.src }}</span>
+              <img src="{{ c.src }}" alt="{{ c.alt }}" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none">
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:56px;font-family:'Cinzel',serif;font-size:13px;letter-spacing:4px;color:#D9C29A;position:relative;z-index:2">{{ cardCount }}</div>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#800D22 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#FFF9F2"></div>
+
+  <!-- 12 GALERÍA EN VIVO -->
+  <section data-screen-label="Galería en vivo" style="position:relative;overflow:hidden;padding:72px 22px 84px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:40px;left:-34px;width:140px;transform:rotate(16deg) scaleX(-1);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#800D22" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 014.5 7h2.8l1.5-2.5h6.4L16.7 7h2.8A1.5 1.5 0 0121 8.5v10a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5zM12 17a3.8 3.8 0 100-7.6 3.8 3.8 0 000 7.6z"></path></svg>
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:4px;line-height:1.7;color:#800D22;font-weight:600">COMPARTE TUS MOMENTOS</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <div data-reveal style="display:flex;flex-direction:column;gap:12px;max-width:330px;margin-top:18px;position:relative;z-index:2">
+      <p style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;line-height:1.45;color:#800D22">¡Quiero recordar cada instante de esta noche tan especial!</p>
+      <p style="margin:0;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;color:#650D1D">Comparte las fotografías y videos que captures durante mi celebración en nuestra galería en vivo.</p>
+    </div>
+    <div data-reveal style="display:flex;align-items:center;gap:20px;margin-top:30px;position:relative;z-index:2">
+      <div style="background:#FFF9F2;padding:10px;border:1px solid #B99A68;border-radius:4px;box-shadow:0 0 0 4px #FFF9F2,0 0 0 5px rgba(128,13,34,.3)">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&amp;margin=0&amp;color=800D22&amp;bgcolor=FFF9F2&amp;data=https%3A%2F%2Fdrive.google.com%2Fdrive%2Ffolders%2F11Q7E0Z4lGI73z_8bLc4KGD7k-WWkqCQj%3Fusp%3Dsharing" alt="Código QR de la galería en vivo" width="120" height="120" style="display:block;width:120px;height:120px">
+      </div>
+      <div style="font-family:'Pinyon Script',cursive;font-size:30px;line-height:1.15;color:#800D22;text-align:left">Escanea<br>o toca<br>el botón</div>
+    </div>
+    <a data-reveal href="https://drive.google.com/drive/folders/11Q7E0Z4lGI73z_8bLc4KGD7k-WWkqCQj?usp=sharing" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 34px;margin-top:30px;background:#800D22;color:#FFF9F2;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;border-radius:999px;position:relative;z-index:2" style-hover="background:#650D1D;color:#FFF9F2">SUBIR MIS FOTOS</a>
+    <div data-reveal style="width:100%;max-width:320px;margin-top:46px;position:relative;z-index:2">
+      <div style="padding:6px;border:1px solid #B99A68;border-radius:999px 999px 6px 6px">
+        <div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 3px 3px;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+          <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/7.jpg</span>
+          <img src="assets/7.jpg" alt="Momentos de Ángela" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 PASES -->
+  <sc-if value="{{ hasPasses }}" hint-placeholder-val="{{ false }}">
+    <div style="height:14px;background:radial-gradient(circle at 50% 0,#FFF9F2 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#800D22"></div>
+    <section data-screen-label="Pases" style="position:relative;overflow:hidden;padding:72px 24px 80px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(rgba(255,249,242,.05) 1px,transparent 1.5px) 0 0/14px 14px,#800D22">
+      <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:5px;color:#FFF9F2;font-weight:600">ACCESO AL EVENTO</div>
+        <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+      </div>
+      <div data-reveal style="position:relative;width:100%;max-width:330px;margin-top:30px;background:#FFF9F2;border-radius:8px;padding:10px;box-shadow:0 22px 44px rgba(0,0,0,.3)">
+        <div style="border:1px solid #B99A68;border-radius:4px;padding:30px 20px 26px;display:flex;flex-direction:column;align-items:center">
+          <div style="font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:4px;color:#B99A68;font-weight:500">BOLETO ESPECIAL</div>
+          <div style="font-family:'Cinzel',serif;font-size:20px;letter-spacing:2px;color:#800D22;margin-top:12px;font-weight:600">XV AÑOS DE ÁNGELA</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:#650D1D;margin-top:6px">30 de diciembre de 2026</div>
+          <div style="position:relative;align-self:stretch;height:28px;margin:20px -31px">
+            <div style="position:absolute;left:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#800D22"></div>
+            <div style="position:absolute;right:-14px;top:0;width:28px;height:28px;border-radius:50%;background:#800D22"></div>
+            <div style="position:absolute;left:24px;right:24px;top:13px;border-top:1.5px dashed rgba(128,13,34,.35)"></div>
+          </div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:4px;color:#650D1D;font-weight:500">PASES ASIGNADOS</div>
+          <div style="font-family:'Cinzel',serif;font-size:76px;font-weight:500;color:#800D22;line-height:1;margin-top:10px">{{ passes }}</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#650D1D;margin-top:18px">Muestra esta pantalla al llegar al evento.</div>
+        </div>
+      </div>
+    </section>
+    <div style="height:14px;background:radial-gradient(circle at 50% 0,#800D22 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#FFF9F2"></div>
+  </sc-if>
+  <sc-if value="{{ noPasses }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0"><span style="width:70px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#800D22;transform:rotate(45deg)"></span><span style="width:70px;height:1px;background:#B99A68"></span></div>
+  </sc-if>
+
+  <!-- 14 RSVP -->
+  <section data-screen-label="Confirmación" style="position:relative;overflow:hidden;padding:72px 24px 40px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <img src="assets/flores1.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:-10px;right:-30px;width:140px;transform:rotate(-14deg) scaleX(-1);pointer-events:none">
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
+      <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:4px;line-height:1.7;color:#800D22;font-weight:600">CONFIRMA TU ASISTENCIA</div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
+    </div>
+    <p data-reveal style="margin:18px 0 0;max-width:330px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;line-height:1.5;color:#650D1D;position:relative;z-index:2">Será una alegría compartir contigo este día tan especial. Agradeceremos que nos confirmes tu asistencia.</p>
+    <div data-reveal style="width:100%;max-width:360px;margin-top:26px;display:flex;flex-direction:column;gap:6px;position:relative;z-index:2">
+      <input type="text" value="{{ name }}" onChange="{{ onName }}" placeholder="Nombre y apellido" style="width:100%;padding:16px 4px;background:transparent;border:none;border-bottom:1px solid rgba(128,13,34,.3);border-radius:0;font-family:'Cormorant Garamond',serif;font-size:21px;color:#650D1D;text-align:center;outline:none" style-focus="border-bottom-color:#800D22">
+      <select value="{{ status }}" onChange="{{ onStatus }}" style="width:100%;padding:16px 4px;background:transparent;border:none;border-bottom:1px solid rgba(128,13,34,.3);border-radius:0;font-family:'Cormorant Garamond',serif;font-size:21px;color:#650D1D;text-align:center;text-align-last:center;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer" style-focus="border-bottom-color:#800D22">
+        <option value="" disabled>¿Nos acompañarás?</option>
+        <option value="yes">Con gusto asistiré</option>
+        <option value="no">No me será posible asistir</option>
+      </select>
+      <sc-if value="{{ showGuests }}" hint-placeholder-val="{{ false }}">
+        <select value="{{ guests }}" onChange="{{ onGuests }}" style="width:100%;padding:16px 4px;background:transparent;border:none;border-bottom:1px solid rgba(128,13,34,.3);border-radius:0;font-family:'Cormorant Garamond',serif;font-size:21px;color:#650D1D;text-align:center;text-align-last:center;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer" style-focus="border-bottom-color:#800D22">
+          <option value="" disabled>¿Cuántas personas asistirán?</option>
+          <sc-for list="{{ guestOptions }}" as="g" hint-placeholder-count="2">
+            <option value="{{ g.v }}">{{ g.l }}</option>
+          </sc-for>
+        </select>
+        <div style="font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:1px;color:#650D1D;margin-top:8px">{{ passesNote }}</div>
+      </sc-if>
+      <sc-if value="{{ showNoPassNote }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'Montserrat',sans-serif;font-size:11px;line-height:1.6;letter-spacing:.5px;color:#650D1D;margin-top:10px">Para indicar el número de asistentes, abre el enlace personal que recibiste.</div>
+      </sc-if>
+      <sc-if value="{{ rsvpErr }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'Montserrat',sans-serif;font-size:12px;color:#800D22;margin-top:10px;font-weight:500">{{ rsvpErr }}</div>
+      </sc-if>
+    </div>
+    <button data-reveal onClick="{{ sendRSVP }}" style="min-height:50px;padding:0 32px;margin-top:28px;background:#800D22;color:#FFF9F2;border:none;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;border-radius:999px;cursor:pointer;position:relative;z-index:2" style-hover="background:#650D1D">CONFIRMAR POR WHATSAPP</button>
+  </section>
+
+  <!-- 15 MURO DE LOS DESEOS -->
+  <section data-screen-label="Mensajes" style="position:relative;overflow:hidden;padding:48px 24px 84px;display:flex;flex-direction:column;align-items:center;text-align:center">
+    <div data-reveal style="width:100%;max-width:380px;position:relative;z-index:2">
+      <div style="padding:3px;background:radial-gradient(circle at 0 0,transparent 24px,#800D22 25px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 24px,#800D22 25px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 24px,#800D22 25px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 24px,#800D22 25px) bottom right/51% 51% no-repeat">
+        <div style="padding:42px 24px 36px;background:radial-gradient(circle at 0 0,transparent 22px,#F8EEE8 23px) top left/51% 51% no-repeat,radial-gradient(circle at 100% 0,transparent 22px,#F8EEE8 23px) top right/51% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 22px,#F8EEE8 23px) bottom left/51% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 22px,#F8EEE8 23px) bottom right/51% 51% no-repeat;display:flex;flex-direction:column;align-items:center">
+          <div style="font-family:'Cinzel',serif;font-size:15px;letter-spacing:4px;color:#800D22;font-weight:600">UN MENSAJE PARA MÍ</div>
+          <div style="display:flex;align-items:center;gap:8px;margin:14px 0"><span style="width:30px;height:1px;background:#B99A68"></span><span style="width:5px;height:5px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:30px;height:1px;background:#B99A68"></span></div>
+          <p style="margin:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.5;color:#650D1D">Si deseas dedicarme unas palabras, me encantará guardar ese recuerdo para siempre.</p>
+          <input type="text" value="{{ wName }}" onChange="{{ onWName }}" placeholder="Tu nombre" style="width:100%;margin-top:18px;padding:14px 4px;background:transparent;border:none;border-bottom:1px solid rgba(128,13,34,.3);border-radius:0;font-family:'Cormorant Garamond',serif;font-size:20px;color:#650D1D;text-align:center;outline:none" style-focus="border-bottom-color:#800D22">
+          <textarea value="{{ wMsg }}" onChange="{{ onWMsg }}" placeholder="Tu mensaje" rows="4" style="width:100%;margin-top:6px;padding:14px 4px;background:transparent;border:none;border-bottom:1px solid rgba(128,13,34,.3);border-radius:0;font-family:'Cormorant Garamond',serif;font-size:20px;color:#650D1D;text-align:center;outline:none;resize:vertical" style-focus="border-bottom-color:#800D22"></textarea>
+          <sc-if value="{{ wErr }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:'Montserrat',sans-serif;font-size:12px;color:#800D22;margin-top:10px;font-weight:500">{{ wErr }}</div>
+          </sc-if>
+          <button onClick="{{ sendWish }}" style="min-height:50px;padding:0 32px;margin-top:24px;background:#800D22;color:#FFF9F2;border:none;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:3px;border-radius:999px;cursor:pointer" style-hover="background:#650D1D">ENVIAR MENSAJE</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height:14px;background:radial-gradient(circle at 50% 0,#FFF9F2 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#800D22"></div>
+
+  <!-- 16 DESPEDIDA -->
+  <section data-screen-label="Despedida" style="position:relative;overflow:hidden;padding:76px 24px 60px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(rgba(255,249,242,.05) 1px,transparent 1.5px) 0 0/14px 14px,#800D22">
+    <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:30px;left:-34px;width:150px;transform:rotate(14deg);pointer-events:none">
+    <div data-reveal style="width:100%;max-width:320px;position:relative;z-index:2">
+      <div style="padding:12px;border-radius:999px 999px 10px 10px;background:radial-gradient(circle,#800D22 1.6px,transparent 2.1px) 0 0/8px 8px,#FFF9F2;box-shadow:0 0 0 1px #B99A68,0 20px 44px rgba(0,0,0,.3)">
+        <div style="position:relative;width:100%;aspect-ratio:3/4.2;border-radius:999px 999px 4px 4px;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #800D22">
+          <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/8.jpg</span>
+          <img src="assets/8.jpg" alt="Ángela Guadalupe" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">
+        </div>
+      </div>
+    </div>
+    <div data-reveal style="font-family:'Cinzel',serif;font-size:17px;letter-spacing:3px;line-height:1.75;color:#FFF9F2;font-weight:500;max-width:320px;margin-top:40px;position:relative;z-index:2">GRACIAS POR SER PARTE DE ESTE DÍA TAN ESPECIAL</div>
+    <div data-reveal style="display:flex;flex-direction:column;align-items:center;margin-top:22px;position:relative;z-index:2">
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#EBD9D6">Con cariño,</div>
+      <div style="font-family:'Pinyon Script',cursive;font-size:56px;line-height:1.15;color:#FFF9F2">Ángela Guadalupe</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:64px;position:relative;z-index:2">
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:1px;background:rgba(185,154,104,.7)"></span><span style="width:4px;height:4px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:28px;height:1px;background:rgba(185,154,104,.7)"></span></div>
+      <div style="font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:4px;color:#D9C29A;font-weight:500">INVYTIA PREMIUM CONCIERGE</div>
+    </div>
+  </section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sparkles&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;skipEnvelope&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const sp = new URLSearchParams(window.location.search);
+    const parse = v => (v != null && /^\s*\d+\s*$/.test(v) && +v >= 1 && +v <= 99) ? parseInt(v, 10) : 0;
+    this.passes = parse(sp.get('p')) || parse(sp.get('pases'));
+    this.audioRef = React.createRef();
+    this.target = Date.parse('2026-12-30T19:00:00-07:00');
+    this.phone = '526682717549';
+    this.sparks = Array.from({ length: 14 }, () => ({ l: Math.random() * 100, s: 5 + Math.random() * 6, d: 11 + Math.random() * 10, dl: -Math.random() * 20 }));
+    const skip = props.skipEnvelope === true;
+    this.state = { stage: skip ? 4 : 0, playing: false, now: Date.now(), idx: 0, flying: false, map1: false, map2: false,
+      name: '', status: '', guests: '', rsvpErr: '', wName: '', wMsg: '', wErr: '' };
+    this.timers = [];
+  }
+  componentDidMount() {
+    this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000);
+    this.prepReveal();
+    if (this.state.stage === 0) document.body.style.overflow = 'hidden';
+    else this.startReveal();
+  }
+  componentWillUnmount() {
+    clearInterval(this.tick); this.timers.forEach(clearTimeout);
+    if (this.io) this.io.disconnect();
+    document.body.style.overflow = '';
+  }
+  prepReveal() {
+    document.querySelectorAll('[data-reveal]').forEach(el => {
+      if (el.dataset.rv) return;
+      el.dataset.rv = '1';
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 1.1s cubic-bezier(.25,1,.5,1), transform 1.1s cubic-bezier(.25,1,.5,1)';
+    });
+  }
+  startReveal() {
+    if (this.io) return;
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; this.io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => this.io.observe(el));
+  }
+  componentDidUpdate() {
+    if (this.io) {
+      document.querySelectorAll('[data-reveal]:not([data-rv])').forEach(el => { this.prepReveal(); this.io.observe(el); });
+    }
+  }
+  playMusic() {
+    const a = this.audioRef.current; if (!a) return;
+    a.play().then(() => this.setState({ playing: true })).catch(() => this.setState({ playing: false }));
+  }
+  openEnvelope = () => {
+    if (this.state.stage > 0) return;
+    this.setState({ stage: 1 });
+    this.timers.push(setTimeout(() => this.setState({ stage: 2 }), 650));
+    this.timers.push(setTimeout(() => {
+      this.setState({ stage: 3 });
+      document.body.style.overflow = '';
+      window.scrollTo(0, 0);
+      this.startReveal();
+      this.playMusic();
+    }, 1700));
+    this.timers.push(setTimeout(() => this.setState({ stage: 4 }), 2900));
+  };
+  toggleMusic = () => {
+    const a = this.audioRef.current; if (!a) return;
+    if (this.state.playing) { a.pause(); this.setState({ playing: false }); } else this.playMusic();
+  };
+  nextCard = () => {
+    if (this.state.flying) return;
+    this.setState({ flying: true });
+    this.timers.push(setTimeout(() => this.setState(s => ({ idx: (s.idx + 1) % 8, flying: false })), 380));
+  };
+  openWA(text) { window.open('https://wa.me/' + this.phone + '?text=' + encodeURIComponent(text), '_blank'); }
+  sendRSVP = () => {
+    const { name, status, guests } = this.state; const n = name.trim();
+    if (!n || !status) return this.setState({ rsvpErr: 'Por favor, escribe tu nombre y selecciona una opción.' });
+    if (status === 'yes' && this.passes > 0) {
+      const g = parseInt(guests, 10);
+      if (!g) return this.setState({ rsvpErr: 'Por favor, indica cuántas personas asistirán.' });
+      if (g > this.passes) return this.setState({ rsvpErr: 'El número de asistentes no puede exceder tus pases asignados.' });
+    }
+    this.setState({ rsvpErr: '' });
+    let msg;
+    if (status === 'yes') {
+      msg = this.passes > 0
+        ? `¡Hola! Soy ${n}. Confirmo con mucho gusto mi asistencia a los XV años de Ángela Guadalupe Flores Quintana. Asistiremos ${guests} persona${guests === '1' ? '' : 's'} (pases asignados: ${this.passes}).`
+        : `¡Hola! Soy ${n}. Confirmo con mucho gusto mi asistencia a los XV años de Ángela Guadalupe Flores Quintana.`;
+    } else {
+      msg = `¡Hola! Soy ${n}. Lamentablemente no me será posible asistir a los XV años de Ángela Guadalupe Flores Quintana. Agradezco mucho la invitación.`;
+    }
+    this.openWA(msg);
+  };
+  sendWish = () => {
+    const n = this.state.wName.trim(), m = this.state.wMsg.trim();
+    if (!n || !m) return this.setState({ wErr: 'Por favor, escribe tu nombre y tu mensaje.' });
+    this.setState({ wErr: '' });
+    this.openWA(`Hola Ángela Guadalupe, soy ${n}. Te dejo este mensaje para tus XV años:\n\n"${m}"`);
+  };
+  renderVals() {
+    const s = this.state, st = s.stage;
+    const diff = this.target - s.now;
+    const pad = v => String(v).padStart(2, '0');
+    const D = 86400000, H = 3600000, M = 60000;
+    const cd = diff > 0 ? [
+      { v: pad(Math.floor(diff / D)), l: 'DÍAS' }, { v: pad(Math.floor(diff % D / H)), l: 'HORAS' },
+      { v: pad(Math.floor(diff % H / M)), l: 'MINUTOS' }, { v: pad(Math.floor(diff % M / 1000)), l: 'SEGUNDOS' }] : [];
+    const first = new Date(2026, 11, 1).getDay(), days = new Date(2026, 12, 0).getDate();
+    const calCells = [];
+    for (let i = 0; i < first; i++) calCells.push({ label: '', plain: true, ev: false });
+    for (let d = 1; d <= days; d++) calCells.push({ label: String(d), plain: d !== 30, ev: d === 30 });
+    const cards = Array.from({ length: 8 }, (_, i) => {
+      let k = (i - s.idx + 8) % 8;
+      let tf, z, op, tr = 'transform .5s ease, opacity .5s ease';
+      if (k === 0 && s.flying) { tf = 'translateY(-90px) rotate(-6deg) scale(1.04)'; z = 10; op = 0; tr = 'transform .38s cubic-bezier(.2,.8,.2,1), opacity .32s ease'; }
+      else if (k === 0) { tf = 'none'; z = 10; op = 1; }
+      else if (k === 1) { tf = 'translateY(14px) scale(.95) rotate(2.5deg)'; z = 9; op = 1; }
+      else if (k === 2) { tf = 'translateY(28px) scale(.9) rotate(-2.5deg)'; z = 8; op = .9; }
+      else { tf = 'translateY(38px) scale(.86)'; z = 1; op = 0; }
+      return { src: `assets/${i + 1}.jpg`, alt: `Fotografía ${i + 1}`, tf, z, op, tr };
+    });
+    const showSparkles = this.props.sparkles !== false;
+    const sparkles = showSparkles ? React.createElement('div', { style: { position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 1500, overflow: 'hidden' } },
+      this.sparks.map((p, i) => React.createElement('div', { key: i, style: { position: 'absolute', bottom: -20, left: p.l + 'vw', width: p.s, height: p.s, background: i % 3 ? '#B99A68' : '#800D22', opacity: 0, animation: `floatUp ${p.d}s ease-in-out ${p.dl}s infinite` } }))) : null;
+    return {
+      audioRef: this.audioRef, sparkles,
+      showEnv: st < 4, screenOp: st >= 3 ? 0 : 1,
+      flapTf: st >= 1 ? 'rotateX(180deg)' : 'rotateX(0deg)', flapZ: st >= 1 ? 1 : 4,
+      sealOp: st >= 1 ? 0 : 1, sealScale: st >= 1 ? .5 : 1, letterY: st >= 2 ? '-78px' : '0px',
+      openEnvelope: this.openEnvelope,
+      showMusic: st >= 3, playing: s.playing, paused: !s.playing, toggleMusic: this.toggleMusic,
+      hideImg: e => { e.currentTarget.style.display = 'none'; },
+      weekdays: ['D', 'L', 'M', 'M', 'J', 'V', 'S'], calCells,
+      counting: diff > 0, celebrating: diff <= 0, cdItems: cd,
+      padrinos: ['VERÓNICA QUINTANA ARMENTA', 'IGNACIO QUINTERO QUINTERO', 'MARICELA QUINTANA ARMENTA', 'ALBERTO LÓPEZ SANDOVAL'].map((name, i, a) => ({ name, sep: i < a.length - 1 })),
+      itinerary: [
+        { time: '7:00 PM', name: 'CEREMONIA RELIGIOSA', d: 'M12 2v5M9.8 4.2h4.4M6 22V11l6-4 6 4v11M4 22h16M10 22v-4a2 2 0 014 0v4' },
+        { time: '9:00 PM', name: 'RECEPCIÓN', d: 'M5 22V11a7 7 0 0114 0v11M3 22h18M9 22v-9a3 3 0 016 0v9' },
+        { time: '9:30 PM', name: 'PRESENTACIÓN', d: 'M4 18h16M5 18L3.5 8l5 4L12 5l3.5 7 5-4L19 18M12 21h0' },
+        { time: '10:00 PM', name: 'VALS', d: 'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z' },
+        { time: '10:30 PM', name: 'CENA', d: 'M7 2v20M4.5 2v5a2.5 2.5 0 005 0V2M17 22V2c-2.5 1.5-3.5 5-3.5 8.5H17' },
+        { time: '11:00 PM', name: 'BRINDIS', d: 'M5 3h5l-.5 5.5a2 2 0 01-4 0zM7.5 10.5V20M5 20h5M14 3h5l-.5 5.5a2 2 0 01-4 0zM16.5 10.5V20M14 20h5' },
+        { time: '11:30 PM', name: 'HORA LOCA', d: 'M12 2l2 6.5L20.5 10 14 12l-2 6.5L10 12 3.5 10 10 8.5zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z' }
+      ],
+      map1: s.map1, map2: s.map2,
+      map1Label: s.map1 ? 'OCULTAR MAPA' : 'VER UBICACIÓN', map2Label: s.map2 ? 'OCULTAR MAPA' : 'VER UBICACIÓN',
+      toggleMap1: () => this.setState(x => ({ map1: !x.map1 })), toggleMap2: () => this.setState(x => ({ map2: !x.map2 })),
+      cards, nextCard: this.nextCard, cardCount: `${s.idx + 1} / 8`,
+      hasPasses: this.passes > 0, noPasses: this.passes === 0, passes: this.passes,
+      name: s.name, status: s.status, guests: s.guests,
+      onName: e => this.setState({ name: e.target.value, rsvpErr: '' }),
+      onStatus: e => this.setState({ status: e.target.value, guests: '', rsvpErr: '' }),
+      onGuests: e => this.setState({ guests: e.target.value, rsvpErr: '' }),
+      showGuests: s.status === 'yes' && this.passes > 0,
+      showNoPassNote: s.status === 'yes' && this.passes === 0,
+      guestOptions: Array.from({ length: this.passes }, (_, i) => ({ v: String(i + 1), l: `${i + 1} persona${i ? 's' : ''}` })),
+      passesNote: `Tu invitación incluye ${this.passes} pase${this.passes === 1 ? '' : 's'}.`,
+      rsvpErr: s.rsvpErr, sendRSVP: this.sendRSVP,
+      wName: s.wName, wMsg: s.wMsg, wErr: s.wErr,
+      onWName: e => this.setState({ wName: e.target.value, wErr: '' }),
+      onWMsg: e => this.setState({ wMsg: e.target.value, wErr: '' }),
+      sendWish: this.sendWish
+    };
+  }
+}
+</script>
+</body>
+</html>
