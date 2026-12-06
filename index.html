@@ -12,7 +12,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Pinyon+Script&amp;family=Montserrat:wght@400;500&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;padding:0;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html,body{margin:0;padding:0;-webkit-font-smoothing:antialiased;height:auto!important;min-height:100%}
+body{overflow-x:hidden}
+#dc-root,#dc-root>.sc-host{height:auto!important;min-height:100%}
+[data-reveal]{transition:opacity 1.1s cubic-bezier(.25,1,.5,1),transform 1.1s cubic-bezier(.25,1,.5,1)}
+html.rv-on [data-reveal]:not(.rv-in){opacity:0;transform:translateY(30px)}
 body{background:#5a0b19 radial-gradient(rgba(255,249,242,.06) 1px,transparent 1.5px) 0 0/16px 16px;}
 *{box-sizing:border-box}
 a{color:#800D22;text-decoration:none}a:hover{color:#650D1D}
@@ -27,7 +31,7 @@ input::placeholder,textarea::placeholder{color:rgba(101,13,29,.45);font-style:it
 {{ sparkles }}
 
 <sc-if value="{{ showEnv }}" hint-placeholder-val="{{ true }}">
-<div style="position:fixed;inset:0;z-index:3000;background:radial-gradient(ellipse at 50% 35%,#FFF9F2 0%,#F7ECE6 60%,#EBD9D6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden;transition:opacity 1.2s ease,visibility 1.2s;opacity:{{ screenOp }};">
+<div style="position:fixed;inset:0;z-index:3000;background:radial-gradient(ellipse at 50% 35%,#FFF9F2 0%,#F7ECE6 60%,#EBD9D6 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:hidden;transition:opacity 1.2s ease,visibility 0s linear 1.2s;opacity:{{ screenOp }};visibility:{{ screenVis }};pointer-events:{{ screenPE }};">
   <img src="assets/flores1.png" alt="" onError="{{ hideImg }}" style="position:absolute;top:-20px;left:-30px;width:190px;transform:rotate(8deg);pointer-events:none">
   <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;bottom:-20px;right:-30px;width:200px;transform:rotate(-10deg);pointer-events:none">
   <div style="position:absolute;inset:14px;border:1px solid rgba(185,154,104,.6);pointer-events:none"></div>
@@ -257,7 +261,7 @@ input::placeholder,textarea::placeholder{color:rgba(101,13,29,.45);font-style:it
       </div>
     </div>
     <div data-reveal style="width:100%;max-width:330px;margin-top:48px;position:relative;z-index:2">
-      <div style="background:#fff;padding:10px 10px 40px;box-shadow:0 16px 34px rgba(101,13,29,.18);transform:rotate(-2deg)">
+      <div style="background:#fff;padding:10px 10px 40px;box-shadow:0 16px 34px rgba(101,13,29,.18);transform:rotate(-2deg);position:relative">
         <div style="position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
           <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/5.jpg</span>
           <img src="assets/5.jpg" alt="Celebración" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
@@ -570,35 +574,41 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000);
-    this.prepReveal();
     if (this.state.stage === 0) document.body.style.overflow = 'hidden';
     else this.startReveal();
   }
   componentWillUnmount() {
     clearInterval(this.tick); this.timers.forEach(clearTimeout);
     if (this.io) this.io.disconnect();
+    if (this.sweep) window.removeEventListener('scroll', this.sweep);
     document.body.style.overflow = '';
   }
-  prepReveal() {
-    document.querySelectorAll('[data-reveal]').forEach(el => {
-      if (el.dataset.rv) return;
-      el.dataset.rv = '1';
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(30px)';
-      el.style.transition = 'opacity 1.1s cubic-bezier(.25,1,.5,1), transform 1.1s cubic-bezier(.25,1,.5,1)';
-    });
-  }
+  prepReveal() {}
   startReveal() {
-    if (this.io) return;
+    if (this.revealStarted) return;
+    this.revealStarted = true;
+    if (!('IntersectionObserver' in window)) return;
+    const root = document.documentElement;
+    const all = () => document.querySelectorAll('[data-reveal]');
     this.io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; this.io.unobserve(e.target); }
-    }), { threshold: 0.12 });
-    document.querySelectorAll('[data-reveal]').forEach(el => this.io.observe(el));
+      if (e.isIntersecting) { e.target.classList.add('rv-in'); this.io.unobserve(e.target); }
+    }), { threshold: 0.05 });
+    all().forEach(el => this.io.observe(el));
+    root.classList.add('rv-on');
+    void root.offsetHeight;
+    this.sweep = () => all().forEach(el => {
+      if (!el.classList.contains('rv-in') && el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add('rv-in');
+    });
+    window.addEventListener('scroll', this.sweep, { passive: true });
+    this.timers.push(setTimeout(this.sweep, 300));
+    // Red de seguridad: si nada se reveló, quita el ocultamiento para que todo se vea
+    this.timers.push(setTimeout(() => {
+      this.sweep();
+      if (!document.querySelector('[data-reveal].rv-in')) root.classList.remove('rv-on');
+    }, 3000));
   }
   componentDidUpdate() {
-    if (this.io) {
-      document.querySelectorAll('[data-reveal]:not([data-rv])').forEach(el => { this.prepReveal(); this.io.observe(el); });
-    }
+    if (this.io) document.querySelectorAll('[data-reveal]:not(.rv-in)').forEach(el => this.io.observe(el));
   }
   playMusic() {
     const a = this.audioRef.current; if (!a) return;
@@ -680,6 +690,7 @@ class Component extends DCLogic {
     return {
       audioRef: this.audioRef, sparkles,
       showEnv: st < 4, screenOp: st >= 3 ? 0 : 1,
+      screenVis: st >= 3 ? 'hidden' : 'visible', screenPE: st >= 3 ? 'none' : 'auto',
       flapTf: st >= 1 ? 'rotateX(180deg)' : 'rotateX(0deg)', flapZ: st >= 1 ? 1 : 4,
       sealOp: st >= 1 ? 0 : 1, sealScale: st >= 1 ? .5 : 1, letterY: st >= 2 ? '-78px' : '0px',
       openEnvelope: this.openEnvelope,
