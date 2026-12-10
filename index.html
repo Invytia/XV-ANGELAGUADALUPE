@@ -229,11 +229,14 @@ input::placeholder,textarea::placeholder{color:rgba(101,13,29,.45);font-style:it
         </div>
       </div>
     </div>
+    <!-- FOTO 4: completa, marco cuadrado, sin recorte -->
     <div data-reveal style="width:100%;max-width:320px;margin-top:40px;position:relative;z-index:2">
-      <div style="padding:6px;border:1px solid #B99A68;border-radius:999px 999px 6px 6px">
-        <div style="position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 3px 3px;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(0,0,0,.3)">
-          <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/4.jpg</span>
-          <img src="assets/4.jpg" alt="Ángela con sus padrinos" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">
+      <div style="padding:12px;border-radius:12px;background:radial-gradient(circle,#800D22 1.6px,transparent 2.1px) 0 0/8px 8px,#FFF9F2;box-shadow:0 0 0 1px #B99A68,0 18px 40px rgba(0,0,0,.3)">
+        <div style="padding:3px;border-radius:8px;background:#B99A68">
+          <div style="position:relative;width:100%;min-height:200px;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+            <span style="position:absolute;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/4.jpg</span>
+            <img src="assets/4.jpg" alt="Ángela con sus padrinos" onError="{{ hideImg }}" style="position:relative;display:block;width:100%;height:auto">
+          </div>
         </div>
       </div>
     </div>
