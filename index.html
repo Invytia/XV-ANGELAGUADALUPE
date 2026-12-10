@@ -55,7 +55,7 @@ input::placeholder,textarea::placeholder{color:rgba(101,13,29,.45);font-style:it
     <div style="position:absolute;inset:0;clip-path:polygon(0 100%,50% 52%,100% 100%);background:#760e21;z-index:3;border-radius:4px"></div>
     <div style="position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,#931529,#7a0f22);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top center;transition:transform .9s cubic-bezier(.25,1,.5,1);transform:{{ flapTf }};z-index:{{ flapZ }};"></div>
     <div style="position:absolute;left:50%;top:96px;width:62px;height:62px;margin-left:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e3cc9f,#B99A68 55%,#8f7447);box-shadow:0 4px 10px rgba(0,0,0,.3),inset 0 0 0 4px rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;z-index:5;transition:opacity .5s ease,transform .5s ease;opacity:{{ sealOp }};transform:scale({{ sealScale }});">
-      <div style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(101,13,29,.4);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:#650D1D;letter-spacing:1px">ÁG</div>
+      <div style="width:48px;height:48px;border-radius:50%;border:1px solid rgba(101,13,29,.4);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:20px;font-weight:600;color:#650D1D;letter-spacing:1px">A</div>
     </div>
   </div>
 
@@ -262,13 +262,14 @@ input::placeholder,textarea::placeholder{color:rgba(101,13,29,.45);font-style:it
         </sc-for>
       </div>
     </div>
-    <div data-reveal style="width:100%;max-width:330px;margin-top:48px;position:relative;z-index:2">
-      <div style="background:#fff;padding:10px 10px 40px;box-shadow:0 16px 34px rgba(101,13,29,.18);transform:rotate(-2deg);position:relative">
-        <div style="position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
-          <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/5.jpg</span>
-          <img src="assets/5.jpg" alt="Celebración" onError="{{ hideImg }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <!-- FOTO 5: completa (vertical), marco sencillo -->
+    <div data-reveal style="width:100%;max-width:300px;margin-top:48px;position:relative;z-index:2">
+      <div style="background:#fff;padding:10px 10px 16px;border:1px solid #B99A68;box-shadow:0 16px 34px rgba(101,13,29,.18);position:relative">
+        <div style="position:relative;width:100%;min-height:200px;overflow:hidden;background:repeating-linear-gradient(135deg,#EBD9D6 0 8px,#f3e6e3 8px 16px);display:flex;align-items:center;justify-content:center">
+          <span style="position:absolute;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#800D22">assets/5.jpg</span>
+          <img src="assets/5.jpg" alt="Celebración" onError="{{ hideImg }}" style="position:relative;display:block;width:100%;height:auto">
         </div>
-        <div style="position:absolute;left:0;right:0;bottom:8px;font-family:'Pinyon Script',cursive;font-size:24px;color:#800D22">Una noche para recordar</div>
+        <div style="margin-top:12px;font-family:'Pinyon Script',cursive;font-size:24px;color:#800D22">Una noche para recordar</div>
       </div>
     </div>
   </section>
@@ -361,14 +362,10 @@ input::placeholder,textarea::placeholder{color:rgba(101,13,29,.45);font-style:it
 
   <div style="height:14px;background:radial-gradient(circle at 50% 0,#FFF9F2 9px,transparent 9.5px) 0 0/22px 14px repeat-x,#800D22"></div>
 
-  <!-- 9 MESA DE REGALOS -->
+  <!-- 9 MESA DE REGALOS (sin título) -->
   <section data-screen-label="Mesa de regalos" style="position:relative;overflow:hidden;padding:76px 24px 84px;display:flex;flex-direction:column;align-items:center;text-align:center;background:radial-gradient(rgba(255,249,242,.05) 1px,transparent 1.5px) 0 0/14px 14px,#800D22">
     <img src="assets/flores2.png" alt="" onError="{{ hideImg }}" style="position:absolute;bottom:20px;right:-30px;width:140px;transform:rotate(-18deg);pointer-events:none">
-    <div data-reveal style="display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2">
-      <div style="font-family:'Cinzel',serif;font-size:16px;letter-spacing:6px;color:#FFF9F2;font-weight:600">MESA DE REGALOS</div>
-      <div style="display:flex;align-items:center;gap:10px"><span style="width:44px;height:1px;background:#B99A68"></span><span style="width:6px;height:6px;background:#B99A68;transform:rotate(45deg)"></span><span style="width:44px;height:1px;background:#B99A68"></span></div>
-    </div>
-    <div data-reveal style="position:relative;width:150px;height:100px;margin-top:34px;z-index:2">
+    <div data-reveal style="position:relative;width:150px;height:100px;z-index:2">
       <div style="position:absolute;inset:0;background:#FFF9F2;border-radius:3px;box-shadow:0 14px 30px rgba(0,0,0,.3)"></div>
       <div style="position:absolute;inset:0;background:#EBD9D6;clip-path:polygon(0 100%,50% 48%,100% 100%);border-radius:3px"></div>
       <div style="position:absolute;left:0;right:0;top:0;height:62%;background:#F3E7E2;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid #B99A68"></div>
